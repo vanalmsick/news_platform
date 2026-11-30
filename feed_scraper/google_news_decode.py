@@ -19,7 +19,7 @@ def decode_google_news_url(source_url):
         if decoded_url.get("success"):
             return decoded_url["decoded_url"]
         else:
-            print("GNews Decode Error:", decoded_url["message"])
+            print("GNews Decode Error:", decoded_url.get("message", ""))
     return source_url
 
 
