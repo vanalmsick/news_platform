@@ -44,6 +44,8 @@ updates:
     # Docker cooldown supports default-days only (no per-semver-level settings)
     cooldown:
       default-days: 14
+    ignore:
+      - dependency-name: "selectolax"
     groups:
       docker-minor-patch:
         update-types:
