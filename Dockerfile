@@ -5,7 +5,7 @@
 # Build-only tooling (compilers, -dev headers, pip cache) never reaches the
 # final image.
 ##############################################################################
-FROM python:3.15.1-slim AS builder
+FROM python:3.15.2-slim AS builder
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
@@ -42,7 +42,7 @@ RUN find /opt/venv -depth \( -name '__pycache__' -o -name '*.pyc' -o -name '*.py
 ##############################################################################
 # Stage 2: runtime
 ##############################################################################
-FROM python:3.15.1-slim AS runtime
+FROM python:3.15.2-slim AS runtime
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
@@ -92,7 +92,7 @@ RUN apt-get update \
         curl \
         gpg \
         netcat-traditional \
-    && curl -fsSL https://packages.redis.io/gpg | gpg --dearmor -o /usr/share/keyrings/redis-archive-keyring.gpg \
+    && curl -fsSL https://packages.redis.io/keys/deb | gpg --dearmor -o /usr/share/keyrings/redis-archive-keyring.gpg \
     && . /etc/os-release \
     && echo "deb [signed-by=/usr/share/keyrings/redis-archive-keyring.gpg] https://packages.redis.io/deb ${VERSION_CODENAME} main" > /etc/apt/sources.list.d/redis.list \
     && apt-get update \
