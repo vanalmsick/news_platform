@@ -88,6 +88,17 @@ def __get_quote_table(ticker, headers={"User-agent": "Mozilla/5.0"}):
     return converted_data
 
 
+def combine_sector_country(sector, country):
+    """Tagline for a stock, leaving out the sector or the country when it is missing."""
+    if sector == "" and country == "":
+        return None
+    if sector == "":
+        return country
+    if country == "":
+        return sector
+    return f"{sector}, {country}"
+
+
 def active_gainers_loosers():
     base_data = cache.get("market_base_data", {})
 
@@ -201,16 +212,9 @@ def active_gainers_loosers():
             if base_data[row["symbol"]] is None:
                 sector_country = None
             else:
-                country = base_data[row["symbol"]]["country"]
-                sector = base_data[row["symbol"]]["sector"]
-                if sector == "" and sector == "":
-                    sector_country = None
-                elif sector == "":
-                    sector_country = country
-                elif country == "":
-                    sector_country = sector
-                else:
-                    sector_country = f"{sector}, {country}"
+                sector_country = combine_sector_country(
+                    base_data[row["symbol"]]["sector"], base_data[row["symbol"]]["country"]
+                )
 
             name = str(row["name"]).title() if str(row["name"]).isupper() else str(row["name"])
             name = (
