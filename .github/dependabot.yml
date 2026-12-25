@@ -15,6 +15,9 @@ updates:
       semver-patch-days: 14
       semver-minor-days: 14
       semver-major-days: 21
+    # googlenewsdecoder needs selectolax<1.0 (see requirements.txt)
+    ignore:
+      - dependency-name: "selectolax"
     # Group all updates into a single PR per SemVer level so that inter-package
     # compatibility is maintained (e.g. fastapi + pydantic stay in sync)
     groups:
@@ -44,8 +47,6 @@ updates:
     # Docker cooldown supports default-days only (no per-semver-level settings)
     cooldown:
       default-days: 14
-    ignore:
-      - dependency-name: "selectolax"
     groups:
       docker-minor-patch:
         update-types:
